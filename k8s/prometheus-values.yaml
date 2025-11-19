@@ -1,0 +1,41 @@
+# Minimal custom values for kube-prometheus-stack
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+    scrapeInterval: 30s
+
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+
+grafana:
+  adminUser: admin
+  adminPassword: changeme
+  service:
+    type: ClusterIP
+  defaultDashboardsEnabled: true
+  persistence:
+    enabled: false
+
+nodeExporter:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi

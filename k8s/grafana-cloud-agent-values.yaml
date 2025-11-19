@@ -1,0 +1,32 @@
+# Minimal values for Grafana Agent (Flow mode disabled for simplicity)
+agent:
+  enabled: true
+  image:
+    registry: docker.io
+  metrics:
+    enabled: true
+    scrapeInterval: 30s
+    remoteWrite:
+      - url: https://prometheus-blocks-prod-us-central-0.grafana.net/api/prom/push  # REPLACE with your URL
+        basicAuth:
+          username: 123456  # REPLACE with Grafana Cloud metrics username
+          password: YOUR_API_KEY  # REPLACE with Grafana Cloud API key
+  logs:
+    enabled: true
+    positions:
+      enabled: true
+    loki:
+      - url: https://logs-prod-us-central-0.grafana.net/loki/api/v1/push  # REPLACE with your Loki endpoint
+        basicAuth:
+          username: 123456  # REPLACE
+          password: YOUR_LOKI_API_KEY  # REPLACE
+  integrations:
+    node_exporter:
+      enabled: true
+    kubernetes_events:
+      enabled: true
+    kubernetes_logs:
+      enabled: true
+
+serviceMonitor:
+  enabled: false  # set true if you have Prometheus Operator and need monitors
